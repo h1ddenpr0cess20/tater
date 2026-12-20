@@ -32,8 +32,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 22.12 is the floor in `engines`; 24 is what this is developed on.
-        node: ['22.12', '24']
+        # 22.22 is the floor in `engines` (jsdom 31 needs it); 24 is what this is developed on.
+        node: ['22.22', '24']
     name: test (node ${{ matrix.node }})
     steps:
       - uses: actions/checkout@v7
