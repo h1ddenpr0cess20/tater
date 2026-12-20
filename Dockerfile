@@ -26,6 +26,8 @@ COPY --from=build /app/dist ./dist
 COPY src/server ./src/server
 
 EXPOSE 5173
+# Inside a container the port mapping decides who can reach it, so listen wide.
+ENV HOST=0.0.0.0
 USER node
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \

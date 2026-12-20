@@ -10,6 +10,8 @@ Both `npm run dev` and `npm start` read `.env`.
 | `OPENAI_REALTIME_MODEL` | `gpt-realtime-2.1` | Preselected in the picker when the key can reach it |
 | `OPENAI_BASE_URL` | OpenAI | Points the proxy at a gateway or a stub |
 | `PORT` | `5173` | |
+| `HOST` | this machine only | Set it (e.g. `0.0.0.0`) to listen on the network without `--https`; the Docker image sets it |
+| `ALLOWED_HOSTS` | — | Comma-separated names this server may be reached by besides `localhost` and IP addresses |
 | `SSL_KEY`, `SSL_CERT` | — | Paths to a real certificate; `npm start` then serves HTTPS |
 | `CONNECTORS` | — | Coding agents Tater may hand work to: `claude`, `codex`, `opencode`, `grok`, `muse` |
 | `CONNECTOR_CWD` | `process.cwd()` | The workspace agents run in |
