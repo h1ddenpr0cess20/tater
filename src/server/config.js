@@ -86,6 +86,10 @@ export function loadConfig(env = process.env) {
 
   return {
     port: Number(env.PORT) || 5173,
+    /** Empty means this machine only, unless the server was started with --https. */
+    host: env.HOST || '',
+    /** Names this server may be reached by besides localhost and its addresses. */
+    allowedHosts: (env.ALLOWED_HOSTS || '').split(',').map((h) => h.trim()).filter(Boolean),
     baseUrl: env.OPENAI_BASE_URL || 'https://api.openai.com/v1',
     apiKey: env.OPENAI_API_KEY,
     defaultModel: env.OPENAI_REALTIME_MODEL || 'gpt-realtime-2.1',
